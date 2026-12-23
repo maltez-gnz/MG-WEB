@@ -4,6 +4,7 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { PrismaModule } from './prisma/prisma.module';
 import { ServicesModule } from './services/services.module';
+import { ProjectsModule } from './projects/projects.module';
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -11,6 +12,7 @@ import { ServicesModule } from './services/services.module';
     }),
     PrismaModule,
     ServicesModule,
+    ProjectsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
