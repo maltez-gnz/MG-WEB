@@ -18,11 +18,11 @@ export class CreateProjectDto {
   @MaxLength(2000)
   description?: string;
 
-  @IsUrl()
+  @IsUrl({ require_protocol: true })
   @IsOptional()
   imageUrl?: string;
 
-  @IsUrl()
+  @IsUrl({ require_protocol: true })
   @IsOptional()
   projectUrl?: string;
 
