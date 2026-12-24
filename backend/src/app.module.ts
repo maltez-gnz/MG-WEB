@@ -6,6 +6,9 @@ import { PrismaModule } from './prisma/prisma.module';
 import { ServicesModule } from './services/services.module';
 import { ProjectsModule } from './projects/projects.module';
 import { InquiriesModule } from './inquiries/inquiries.module';
+import { APP_GUARD } from '@nestjs/core';
+import { AuthModule } from './auth/auth.module';
+import { JwtAuthGuard } from './auth/auth.guard';
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -15,8 +18,15 @@ import { InquiriesModule } from './inquiries/inquiries.module';
     ServicesModule,
     ProjectsModule,
     InquiriesModule,
+    AuthModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [
+    AppService,
+    {
+      provide: APP_GUARD,
+      useClass: JwtAuthGuard,
+    },
+  ],
 })
 export class AppModule {}
