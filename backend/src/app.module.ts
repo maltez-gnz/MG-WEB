@@ -9,6 +9,9 @@ import { InquiriesModule } from './inquiries/inquiries.module';
 import { APP_GUARD } from '@nestjs/core';
 import { AuthModule } from './auth/auth.module';
 import { JwtAuthGuard } from './auth/auth.guard';
+import { APP_FILTER } from '@nestjs/core';
+import { PrismaExceptionFilter } from './common/filters/prisma-exception.filter';
+
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -26,6 +29,10 @@ import { JwtAuthGuard } from './auth/auth.guard';
     {
       provide: APP_GUARD,
       useClass: JwtAuthGuard,
+    },
+    {
+      provide: APP_FILTER,
+      useClass: PrismaExceptionFilter,
     },
   ],
 })
