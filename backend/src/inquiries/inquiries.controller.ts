@@ -12,6 +12,7 @@ import {
 import { InquiriesService } from './inquiries.service';
 import { CreateInquiryDto } from './dto/create-inquiry.dto';
 import { UpdateInquiryDto } from './dto/update-inquiry.dto';
+import { Public } from '../auth/public.decorator';
 
 @Controller('inquiries')
 export class InquiriesController {
@@ -27,6 +28,7 @@ export class InquiriesController {
     return this.inquiriesService.findOne(id);
   }
 
+  @Public()
   @Post()
   create(@Body() dto: CreateInquiryDto) {
     return this.inquiriesService.create(dto);
