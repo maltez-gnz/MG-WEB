@@ -1,5 +1,5 @@
 import { NestFactory } from '@nestjs/core';
-import { ValidationPipe } from '@nestjs/common';
+import { configureApp } from './app.setup';
 import { AppModule } from './app.module';
 
 async function bootstrap() {
@@ -12,12 +12,7 @@ async function bootstrap() {
     credentials: true,
   });
 
-  app.useGlobalPipes(
-    new ValidationPipe({
-      whitelist: true,
-      forbidNonWhitelisted: true,
-    }),
-  );
+  configureApp(app);
   await app.listen(process.env.PORT ?? 3000);
 }
 void bootstrap();
