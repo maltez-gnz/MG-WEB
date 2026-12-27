@@ -36,15 +36,15 @@ model Project {
 }
 
 model Inquiry {
-  id  Int @id @default(autoincrement())
-  name  String
-  email String
-  message String
-  Phone String?
-  subject String?
-  status String @default ("new")
-  createdAt DateTime @default (now())
-  updatedAt DateTime  @updatedAt
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  message   String
+  phone     String?
+  subject   String?
+  status    String   @default("new")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model User {
