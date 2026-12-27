@@ -1,0 +1,52 @@
+<section class="contact">
+  <h1>Contacto</h1>
+  <p class="intro">Cuéntanos qué necesitas y te responderemos lo antes posible.</p>
+
+  <form class="contact-form" [formGroup]="form" (ngSubmit)="submit()">
+    <div class="field">
+      <label for="name">Nombre *</label>
+      <input id="name" type="text" formControlName="name" />
+      @if (name.invalid && name.touched) {
+        <small class="field-error">El nombre es obligatorio.</small>
+      }
+    </div>
+
+    <div class="field">
+      <label for="email">Correo electrónico *</label>
+      <input id="email" type="email" formControlName="email" />
+      @if (email.invalid && email.touched) {
+        <small class="field-error">Introduce un correo válido.</small>
+      }
+    </div>
+
+    <div class="field">
+      <label for="phone">Teléfono (opcional)</label>
+      <input id="phone" type="text" formControlName="phone" />
+    </div>
+
+    <div class="field">
+      <label for="subject">Asunto (opcional)</label>
+      <input id="subject" type="text" formControlName="subject" />
+    </div>
+
+    <div class="field">
+      <label for="message">Mensaje *</label>
+      <textarea id="message" rows="5" formControlName="message"></textarea>
+      @if (message.invalid && message.touched) {
+        <small class="field-error">El mensaje es obligatorio.</small>
+      }
+    </div>
+
+    <button type="submit" class="submit-btn" [disabled]="sending()">
+      {{ sending() ? 'Enviando...' : 'Enviar mensaje' }}
+    </button>
+
+    @if (success()) {
+      <p class="success">¡Mensaje enviado! Gracias por contactarnos.</p>
+    }
+
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+  </form>
+</section>

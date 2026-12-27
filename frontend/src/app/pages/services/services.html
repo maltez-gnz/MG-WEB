@@ -1,0 +1,28 @@
+<section class="services">
+    <h1>Servicios</h1>
+
+    @if (loading()){
+        <p>Cargando servicios...</p>
+    }
+
+    @if (error()){
+        <p class="error">{{error ()}}</p>
+    }
+
+    @if (!loading() && !error()){
+        <ul class="services-list">
+            @for (service of services(); track service.id){
+                <li class="service-card">
+                    <h2>{{service.title}}</h2>
+                    @if (service.description) {
+                        <p>{{service.description}}</p>
+                    }
+                </li>
+            }
+        </ul>
+
+        @if(services().length === 0){
+            <p>No hay servicios disponibles todavía.</p>
+        }
+    }
+</section>
