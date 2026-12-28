@@ -8,8 +8,15 @@ async function bootstrap() {
   app.useSecurityHeaders();
 
   app.enableCors({
-    origin: ['http://localhost:4200', 'http://127.0.0.1:4200'],
-    credentials: true,
+    const corsOrigins = (process.env.CORS_ORIGINS ?? 'http://localhost:4200,http://127.0.0.1:4200')
+    .split(',')
+    .map((o) => o.trim())
+    .filter(Boolean);
+
+    app.enableCors({
+      origin: corsOrigins,
+      credentials: true,
+    });
   });
 
   configureApp(app);
