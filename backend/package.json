@@ -21,7 +21,8 @@
     "test:e2e": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --config ./test/jest-e2e.json",
     "seed": "ts-node prisma/seed.ts",
     "prisma:deploy": "prisma migrate deploy",
-    "prisma:generate": "prisma generate"
+    "prisma:generate": "prisma generate",
+    "test:e2e:test": "dotenv -f .env.test -- npm run test:e2e"
   },
   "dependencies": {
     "@nestjs/common": "^12.7.6",
@@ -62,7 +63,7 @@
     "ts-node": "^10.9.2",
     "tsconfig-paths": "^4.2.0",
     "typescript": "^6.0.2",
-    "test:e2e:test": "dotenv -f .env.test -- npm run test:e2e"
+    
   },
   "allowScripts": {
     "@parcel/watcher@2.6.0": true,
